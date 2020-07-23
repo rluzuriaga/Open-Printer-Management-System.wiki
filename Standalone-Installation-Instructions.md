@@ -16,7 +16,34 @@ In this wiki page, I will be walking you through installing this program on your
 
 The rest I will walk you through installing.
 
-# 0. Ubuntu packages
-On your terminal enter the following command to install all the packages needed for this project:
+# 1. Ubuntu packages
+On your terminal enter the following command to install all the Linux packages needed for this project: <br />
+`sudo apt install libsnmp-dev snmp-mibs-downloader gcc python3-dev python3-venv nginx git`
 
-`sudo apt install libsnmp-dev snmp-mibs-downloader gcc python3-dev python3-venv nginx`
+# 2. GitHub Clone
+Clone the repository using the command: `git clone https://github.com/rluzuriaga/Open-Printer-Management-System.git` and then change directory into it using `cd Open-Printer-Management-System` <br />
+I recommend cloning the repository your home directory, that means the path to the project would be `/home/username/Open-Printer-Management-System`
+
+# 3. Make Python virtual environment (optional but recommended)
+To create a Python virtual environment use the command: `python3 -m venv venv`.<br />
+To activate the virtual environment use the command: `source venv/bin/activate`
+
+# 4. Install needed Python libraries
+Use the command `pip install -r requirements.txt`. This will install Django, gunicorn, and easysnmp. <br />
+You might get some errors in red
+```
+...
+error: invalid command 'bdist_wheel'
+-----------------------------------------
+ERROR: Failed building wheel for easysnmp
+...
+```
+If the above error above is **not** at the very end of the command output, then easysnmp **should** have been installed. To test if everything got installed correctly, use this command: `pip freeze. You should see these packages installed
+```
+...
+Django==...
+easysnmp==...
+gunicorn==...
+...
+```
+If you do, everything is good! If you don't, [create an issue.](https://github.com/rluzuriaga/Open-Printer-Management-System/issues)
