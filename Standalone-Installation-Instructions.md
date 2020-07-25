@@ -46,4 +46,12 @@ easysnmp==...
 gunicorn==...
 ...
 ```
-If you do, everything is good! If you don't, [create an issue.](https://github.com/rluzuriaga/Open-Printer-Management-System/issues)
+If you do, everything is installed correctly! If you don't, please [create an issue.](https://github.com/rluzuriaga/Open-Printer-Management-System/issues)
+
+# 5. Project configuration
+In this section, you will configure how often the system is going to update the toner data in the background as well as set up the database for the system.<br />
+
+The system is setup to update the toner data every 10 minutes and to use a file based Database called SQLite. If you want to just use the default then you can skip to #6.
+
+### Change how often the toner is updated
+To do this you will need to edit the settings.py file in the project. Using the same Terminal window from the previous steps, change directory into the inner `Open-Printer-Management-System` folders
